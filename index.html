@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ffe5ec, #ffc2d1, #ffb3c6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+    animation: bgGlow 6s infinite alternate;
+}
+
+@keyframes bgGlow {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.1); }
+}
+
+h1 {
+    color: #c9184a;
+    font-size: 3rem;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(255, 105, 135, 0.7);
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+.buttons {
+    margin-top: 40px;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    justify-content: center;
+}
+
+button {
+    padding: 18px 40px;
+    font-size: 1.4rem;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background: linear-gradient(45deg, #ff4d6d, #ff8fab);
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px #ff8fab;
+}
+
+#noBtn {
+    background: linear-gradient(45deg, #ff8fab, #ffc2d1);
+    color: white;
+    position: absolute;
+    transition: 0.1s ease-out;
+}
+
+/* Floating animation */
+@keyframes floatUp {
+    0% { transform: translateY(110vh) translateX(0); }
+    50% { transform: translateY(50vh) translateX(30px); }
+    100% { transform: translateY(-10vh) translateX(-30px); }
+}
+
+.floating-img, .floating-heart {
+    position: absolute;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    opacity: 0.9;
+}
+
+.floating-img {
+    width: 60px; /* default size, random will override */
+}
+
+/* Falling celebration animation */
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: fall linear forwards;
+}
+
+.falling-heart {
+    font-size: 2rem;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💖</h1>
+
+<div class="buttons">
+    <button id="yesBtn" onclick="accept()">YES 💕</button>
+    <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No 🙈</button>
+</div>
+
+<script>
+function moveButton() {
+    const noBtn = document.getElementById('noBtn');
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 150);
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+}
+
+function accept() {
+    document.body.innerHTML = `
+        <h1 style="font-size: 3rem;">YAYY!! um ofc you will be my valentine like hello</h1>
+        <p style="font-size: 1.5rem; color:#c9184a;">I love you lovey!!!!</p>
+    `;
+    startCelebration();
+}
+
+function startCelebration() {
+    const colors = ["#ff4d6d", "#ff85a1", "#ffd6e0", "#c9184a", "#ffb3c1"];
+    const characters = ["bulbasaur.png", "doraemon.png"];
+    const interval = setInterval(() => {
+        // Confetti
+        for (let i = 0; i < 15; i++) {
+            const confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.top = "-10px";
+            confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 4000);
+        }
+
+        // Floating hearts
+        for (let i = 0; i < 5; i++) {
+            const heart = document.createElement("div");
+            heart.classList.add("floating-heart");
+            heart.innerHTML = ["💖","💕","💘","💝"][Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = "-20px";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            heart.style.fontSize = (Math.random()*10 + 20)+"px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // Floating characters
+        for (let i = 0; i < 3; i++) {
+            const img = document.createElement("img");
+            img.src = characters[Math.floor(Math.random() * characters.length)];
+            img.classList.add("floating-img");
+            img.style.left = Math.random() * window.innerWidth + "px";
+            img.style.animationDuration = (Math.random() * 4 + 4) + "s";
+            img.style.width = (Math.random() * 40 + 60) + "px";
+            document.body.appendChild(img);
+            setTimeout(() => img.remove(), 6000);
+        }
+
+    }, 150); // Faster spawn
+}
+</script>
+
+</body>
+</html>
